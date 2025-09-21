@@ -127,8 +127,8 @@ El diseño equilibra alcance, bajo consumo energético, confiabilidad y compatib
 [6] 31West, “IoT Platforms Comparison: AWS, Azure, Google, IBM, Cisco,” 2023. [Online]. Available: https://www.31west.net/blog/iot-platforms-comparison-aws-azure-google-ibm-cisco  
 [7] LoRa Alliance, “LoRaWAN® 1.0.4 Specification,” 2020. [Online]. Available: https://lora-alliance.org  
 [8] M. Bosson, “NB-IoT vs LTE-M: A comparison of the two IoT technologies,” onomondo.com, May 10, 2023. https://onomondo.com/blog/nb-iot-vs-lte-m-a-comparison-of-the-two-iot-technology-standards/
-[9] Mukhadin Beschokov, “¿Qué es el protocolo CoAP? Significado y arquitectura,” Wallarm, Feb. 04, 2025. https://lab.wallarm.com/what/que-es-el-protocolo-coap-significado-y-arquitectura/?lang=es
-[10] “¿Qué es MQTT? Definición y detalles,” www.paessler.com. https://www.paessler.com/es/it-explained/mqtt
+[9] Mukhadin Beschokov, “¿Qué es el protocolo CoAP? Significado y arquitectura,” Wallarm, Feb. 04, 2025. https://lab.wallarm.com/what/que-es-el-protocolo-coap-significado-y-arquitectura/?lang=es/
+[10] “¿Qué es MQTT? Definición y detalles,” www.paessler.com. https://www.paessler.com/es/it-explained/mqtt/
 [11] Cloudflare, “What Is TCP/IP? | Cloudflare,” Cloudflare. Available: https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/
 ‌
 ‌
