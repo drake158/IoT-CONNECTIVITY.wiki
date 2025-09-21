@@ -44,8 +44,6 @@ Existen varios tipos de redes IoT que se utilizan dependiendo del alcance, el co
 - **Redes satelitales:**  
   Empleadas en lugares sin conectividad terrestre. Brindan cobertura global, pero implican costos más altos, mayor consumo energético y mayor latencia [4].
 
----
-
 ### Plataformas IoT
 
 Las plataformas IoT son entornos que permiten gestionar dispositivos, recibir datos, analizarlos y generar acciones automáticas. Algunas de las más importantes son:
@@ -65,43 +63,72 @@ Las plataformas IoT son entornos que permiten gestionar dispositivos, recibir da
 ---
 
 ## Protocolos de red relevantes
+El sistema de monitoreo necesita protocolos que optimicen energía, fiabilidad y escalabilidad:
 
-Los protocolos de comunicación son un elemento esencial en el diseño del sistema. El diseño de red debe integrar protocolos en varias capas:
+### Enlace y acceso
+- **LoRaWAN:** Optimiza transmisión en LPWAN, incluye mecanismos de control de acceso y *Adaptive Data Rate* [7].  
+- **NB-IoT/LTE-M:** Protocolos de acceso celular con soporte estandarizado y seguridad a nivel de red [8].
 
-- **LoRaWAN (enlace):** Controla la comunicación de baja potencia y gran alcance entre nodos y *gateways* [x].  
-- **TCP/IP sobre NB-IoT o LTE-M (transporte):** Asegura la entrega confiable de mensajes hacia la nube [x].  
-- **MQTT (aplicación):** Protocolo ligero de *publish/subscribe* muy utilizado en IoT por su eficiencia en redes de bajo ancho de banda [x].  
-- **CoAP (alternativa):** Puede emplearse en dispositivos con recursos extremadamente limitados, aunque no tiene el mismo nivel de adopción industrial que MQTT [x].
+### Red y transporte
+- **TCP/IP:** Asegura transporte confiable, utilizado en el backhaul celular o satelital [11].
+- **UDP/DTLS:** Alternativa ligera para dispositivos restringidos, usada en protocolos como CoAP [9].
+
+### Aplicación
+- **MQTT:** Protocolo *publish/subscribe* eficiente para entornos con bajo ancho de banda. Ofrece QoS y soporte nativo en plataformas líderes [10].  
+- **CoAP:** Basado en REST sobre UDP, diseñado para dispositivos con limitaciones energéticas y de memoria. Útil para comunicación sencilla tipo *request/response* [11].  
 
 ---
 
-# Diseño de Red
+# Diseño de red IoT para detección de deslizamientos
 
-El protocolo **MQTT** aparece como una de las opciones más relevantes para este tipo de sistema:
+## Restricciones de Diseño
+El diseño de red para el sistema planteado debe priorizar confiabilidad en la transmisión de datos, eficiencia energética y alcance en zonas rurales o montañosas. Las decisiones de conectividad se justifican considerando limitaciones de entorno y requisitos de operación continua.
 
-- Diseñado para **redes inestables o de bajo ancho de banda**, lo que lo hace apto en entornos con LoRaWAN [x].  
-- Permite diferentes niveles de **calidad de servicio (QoS)**, lo cual facilita elegir entre eficiencia energética y fiabilidad en la entrega de mensajes.  
-- Se integra de forma nativa en **plataformas IoT** (AWS, Azure) y en *network servers* de LoRaWAN como ChirpStack, que publican los datos en *topics* MQTT [x].  
-- Ofrece **seguridad mediante TLS** y autenticación con certificados, lo que refuerza la protección de la información transmitida [x].
+## Tipo de red
+Se selecciona el uso de LoRaWAN en la capa de acceso entre sensores y gateways. Esta elección responde a su gran alcance (varios kilómetros en entornos abiertos) y bajo consumo energético, lo cual es indispensable en dispositivos alimentados por baterías o paneles solares [1], [3], [7]. Frente a tecnologías de corto alcance como Wi-Fi o Zigbee, LoRaWAN resulta más adecuado porque no requiere infraestructura de repetidores [2].
 
-## Posible flujo de datos con MQTT
-1. Los sensores transmiten datos vía LoRaWAN al gateway.  
-2. El gateway envía la información al *network server* (ej. ChirpStack).  
-3. El *network server* publica mensajes en un **broker MQTT**.  
-4. La plataforma IoT en la nube procesa los datos, los almacena y genera alertas según las reglas definidas.
+Para la transmisión de datos hacia la nube, se opta por NB-IoT o LTE-M. Estas tecnologías utilizan la infraestructura celular existente, lo que reduce costos de despliegue y asegura cobertura en áreas rurales. NB-IoT es ideal en sitios estáticos por su alta penetración en interiores y subsuelo, mientras que LTE-M es útil si se requiere menor latencia y movilidad [1], [4], [8].
+
+---
+
+## Protocolos de red y transporte
+La red debe garantizar transmisión confiable en condiciones de conectividad variable. Por ello:
+
+- TCP/IP se adopta como protocolo de transporte, asegurando entrega confiable de los datos hacia la nube. Además es el utilizado por MQTT 
+
+---
+
+## Protocolo de aplicación
+El protocolo de aplicación seleccionado es MQTT, por varias razones:
+
+1. Eficiencia en entornos restringidos: Está diseñado para redes con bajo ancho de banda y alta latencia, condiciones típicas en LoRaWAN y NB-IoT [10].  
+2. Modelo publish/subscribe: Facilita la transmisión desde múltiples nodos a múltiples clientes sin sobrecargar la red. Esto permite que distintos servicios (alertas, dashboards, almacenamiento) reciban la misma información de forma eficiente.  
+3. Calidad de servicio: MQTT permite configurar niveles de QoS. En este caso, se puede usar QoS 0 para telemetría rutinaria y QoS 1 para mensajes críticos de alerta, balanceando confiabilidad y eficiencia. [10]
+4. Seguridad integrada: Puede operar sobre TLS y soporta autenticación mediante certificados, lo que asegura protección contra accesos no autorizados [10].  
+5. Compatibilidad con plataformas IoT: Servicios como AWS IoT Core y Azure IoT Hub integran MQTT de manera nativa, facilitando la gestión y el escalado [5], [6].
+
+---
+
+## Justificación del diseño
+- LoRaWAN + NB-IoT/LTE-M: Garantizan cobertura amplia y eficiente, adecuadas para topografías montañosas y áreas con baja densidad de infraestructura.  
+- TCP/IP: Aporta fiabilidad en la transmisión de datos sensibles como alertas tempranas.  
+- MQTT: Optimiza la comunicación en tiempo real y asegura que los mensajes críticos lleguen incluso en redes limitadas.  
+
+El diseño equilibra alcance, bajo consumo energético, confiabilidad y compatibilidad con plataformas comerciales, condiciones claves para la operación de el sistema propuesto.
 
 ---
 
 ## Referencias
-* [1] Euristiq, “4 Types of IoT Networks: Overview & Use Cases,” 2023. [Online]. Available: https://euristiq.com/types-of-iot-networks  
-* [2] TutorialsPoint, “Types of IoT Networks,” 2024. [Online]. Available: https://www.tutorialspoint.com/internet_of_things/internet_of_things_types_of_iot_networks.htm  
-* [3] Wikipedia, “Low-power wide-area network (LPWAN),” 2024. [Online]. Available: https://en.wikipedia.org/wiki/Low-power_wide-area_network  
-* [4] Zipit Wireless, “What Is IoT Connectivity? 12 Types Compared,” 2024. [Online]. Available: https://www.zipitwireless.com/blog/iot-connectivity-what-it-is-and-how-to-choose-the-right-option  
-* [5] IoT Analytics, “The IoT cloud: Microsoft Azure vs. AWS vs. Google Cloud,” 2023. [Online]. Available: https://iot-analytics.com/iot-cloud  
-* [6] 31West, “IoT Platforms Comparison: AWS, Azure, Google, IBM, Cisco,” 2023. [Online]. Available: https://www.31west.net/blog/iot-platforms-comparison-aws-azure-google-ibm-cisco  
-* [8] Vidushi, “IoT-Based Early Landslide Detection System,” psiborg.in, Feb. 07, 2023. https://psiborg.in/iot-based-early-landslide-detection-and-warning-system/
+[1] Euristiq, “4 Types of IoT Networks: Overview & Use Cases,” 2023. [Online]. Available: https://euristiq.com/types-of-iot-networks  
+[2] TutorialsPoint, “Types of IoT Networks,” 2024. [Online]. Available: https://www.tutorialspoint.com/internet_of_things/internet_of_things_types_of_iot_networks.htm  
+[3] Wikipedia, “Low-power wide-area network (LPWAN),” 2024. [Online]. Available: https://en.wikipedia.org/wiki/Low-power_wide-area_network  
+[4] Zipit Wireless, “What Is IoT Connectivity? 12 Types Compared,” 2024. [Online]. Available: https://www.zipitwireless.com/blog/iot-connectivity-what-it-is-and-how-to-choose-the-right-option  
+[5] IoT Analytics, “The IoT cloud: Microsoft Azure vs. AWS vs. Google Cloud,” 2023. [Online]. Available: https://iot-analytics.com/iot-cloud  
+[6] 31West, “IoT Platforms Comparison: AWS, Azure, Google, IBM, Cisco,” 2023. [Online]. Available: https://www.31west.net/blog/iot-platforms-comparison-aws-azure-google-ibm-cisco  
+[7] LoRa Alliance, “LoRaWAN® 1.0.4 Specification,” 2020. [Online]. Available: https://lora-alliance.org  
+[8] M. Bosson, “NB-IoT vs LTE-M: A comparison of the two IoT technologies,” onomondo.com, May 10, 2023. https://onomondo.com/blog/nb-iot-vs-lte-m-a-comparison-of-the-two-iot-technology-standards/
+[9] Mukhadin Beschokov, “¿Qué es el protocolo CoAP? Significado y arquitectura,” Wallarm, Feb. 04, 2025. https://lab.wallarm.com/what/que-es-el-protocolo-coap-significado-y-arquitectura/?lang=es
+[10] “¿Qué es MQTT? Definición y detalles,” www.paessler.com. https://www.paessler.com/es/it-explained/mqtt
+[11] Cloudflare, “What Is TCP/IP? | Cloudflare,” Cloudflare. Available: https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/
 ‌
 ‌
-
-
-
