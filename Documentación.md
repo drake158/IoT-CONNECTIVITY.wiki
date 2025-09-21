@@ -113,6 +113,9 @@ El diseño equilibra alcance, bajo consumo energético, confiabilidad y compatib
 
 ---
 
+# Validación del Diseño
+Por medio de la aplicación Cisco Packet Tracer se verificaó la funcionalidad de los aspectos principales del diseño. A pesar de esto no todo pudo ser verificado por las limitaciones que presenta el mismo CPT, sin embargo, se hizo un máximo esfuerzo en confirmar la mayor parte de las funcionalidades como el uso de redes locales y los protocolos TCP y MQTT.
+
 ## Referencias
 [1] Euristiq, “4 Types of IoT Networks: Overview & Use Cases,” 2023. [Online]. Available: https://euristiq.com/types-of-iot-networks  
 
