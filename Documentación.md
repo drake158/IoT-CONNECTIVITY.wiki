@@ -25,9 +25,7 @@ A continuación se presenta la investigación llevada a cabo previo al diseño d
 
 La selección del tipo de red es fundamental para garantizar la eficiencia del sistema. En este escenario, distintas tecnologías podrían considerarse para conectar los sensores:
 
-# Tipos de red IoT y plataformas IoT
-
-## Tipos de red IoT
+### Tipos de red IoT
 
 Existen varios tipos de redes IoT que se utilizan dependiendo del alcance, el consumo energético y las condiciones del entorno:
 
@@ -48,7 +46,7 @@ Existen varios tipos de redes IoT que se utilizan dependiendo del alcance, el co
 
 ---
 
-## Plataformas IoT
+### Plataformas IoT
 
 Las plataformas IoT son entornos que permiten gestionar dispositivos, recibir datos, analizarlos y generar acciones automáticas. Algunas de las más importantes son:
 
@@ -64,19 +62,16 @@ Las plataformas IoT son entornos que permiten gestionar dispositivos, recibir da
 - **IBM Watson IoT:**  
   Centrado en analítica avanzada e inteligencia artificial. Está orientado a aplicaciones industriales y ofrece herramientas de visualización. Tiene menor adopción que AWS o Azure en algunos sectores [6].
 
-- **Plataformas emergentes y open-source:**  
-  Ejemplos como **Cloud4IoT** buscan integrar nube y *edge computing*, permitiendo procesamiento distribuido. Son útiles en casos donde la latencia y la resiliencia local son críticas [7].
-
 ---
 
 ## Protocolos de red relevantes
 
 Los protocolos de comunicación son un elemento esencial en el diseño del sistema. El diseño de red debe integrar protocolos en varias capas:
 
-- **LoRaWAN (enlace):** Controla la comunicación de baja potencia y gran alcance entre nodos y *gateways* [2].  
-- **TCP/IP sobre NB-IoT o LTE-M (transporte):** Asegura la entrega confiable de mensajes hacia la nube [3].  
-- **MQTT (aplicación):** Protocolo ligero de *publish/subscribe* muy utilizado en IoT por su eficiencia en redes de bajo ancho de banda [5].  
-- **CoAP (alternativa):** Puede emplearse en dispositivos con recursos extremadamente limitados, aunque no tiene el mismo nivel de adopción industrial que MQTT [6].
+- **LoRaWAN (enlace):** Controla la comunicación de baja potencia y gran alcance entre nodos y *gateways* [x].  
+- **TCP/IP sobre NB-IoT o LTE-M (transporte):** Asegura la entrega confiable de mensajes hacia la nube [x].  
+- **MQTT (aplicación):** Protocolo ligero de *publish/subscribe* muy utilizado en IoT por su eficiencia en redes de bajo ancho de banda [x].  
+- **CoAP (alternativa):** Puede emplearse en dispositivos con recursos extremadamente limitados, aunque no tiene el mismo nivel de adopción industrial que MQTT [x].
 
 ---
 
@@ -84,10 +79,10 @@ Los protocolos de comunicación son un elemento esencial en el diseño del siste
 
 El protocolo **MQTT** aparece como una de las opciones más relevantes para este tipo de sistema:
 
-- Diseñado para **redes inestables o de bajo ancho de banda**, lo que lo hace apto en entornos con LoRaWAN [5].  
+- Diseñado para **redes inestables o de bajo ancho de banda**, lo que lo hace apto en entornos con LoRaWAN [x].  
 - Permite diferentes niveles de **calidad de servicio (QoS)**, lo cual facilita elegir entre eficiencia energética y fiabilidad en la entrega de mensajes.  
-- Se integra de forma nativa en **plataformas IoT** (AWS, Azure) y en *network servers* de LoRaWAN como ChirpStack, que publican los datos en *topics* MQTT [7].  
-- Ofrece **seguridad mediante TLS** y autenticación con certificados, lo que refuerza la protección de la información transmitida [4].
+- Se integra de forma nativa en **plataformas IoT** (AWS, Azure) y en *network servers* de LoRaWAN como ChirpStack, que publican los datos en *topics* MQTT [x].  
+- Ofrece **seguridad mediante TLS** y autenticación con certificados, lo que refuerza la protección de la información transmitida [x].
 
 ## Posible flujo de datos con MQTT
 1. Los sensores transmiten datos vía LoRaWAN al gateway.  
@@ -98,17 +93,13 @@ El protocolo **MQTT** aparece como una de las opciones más relevantes para este
 ---
 
 ## Referencias
-- [1] Vidushi, “IoT-Based Early Landslide Detection System,” psiborg.in, Feb. 07, 2023. https://psiborg.in/iot-based-early-landslide-detection-and-warning-system/
-- [2] The Things Network, “What are LoRa and LoRaWAN?,” The Things Network, 2020. https://www.thethingsnetwork.org/docs/lorawan/what-is-lorawan/
-‌- [3] M. Bosson, “NB-IoT vs LTE-M: A comparison of the two IoT technologies,” onomondo.com, May 10, 2023. https://onomondo.com/blog/nb-iot-vs-lte-m-a-comparison-of-the-two-iot-technology-standards/
-
-[1] Euristiq, “4 Types of IoT Networks: Overview & Use Cases,” 2023. [Online]. Available: https://euristiq.com/types-of-iot-networks  
-[2] TutorialsPoint, “Types of IoT Networks,” 2024. [Online]. Available: https://www.tutorialspoint.com/internet_of_things/internet_of_things_types_of_iot_networks.htm  
-[3] Wikipedia, “Low-power wide-area network (LPWAN),” 2024. [Online]. Available: https://en.wikipedia.org/wiki/Low-power_wide-area_network  
-[4] Zipit Wireless, “What Is IoT Connectivity? 12 Types Compared,” 2024. [Online]. Available: https://www.zipitwireless.com/blog/iot-connectivity-what-it-is-and-how-to-choose-the-right-option  
-[5] IoT Analytics, “The IoT cloud: Microsoft Azure vs. AWS vs. Google Cloud,” 2023. [Online]. Available: https://iot-analytics.com/iot-cloud  
-[6] 31West, “IoT Platforms Comparison: AWS, Azure, Google, IBM, Cisco,” 2023. [Online]. Available: https://www.31west.net/blog/iot-platforms-comparison-aws-azure-google-ibm-cisco  
-[7] F. Davoli et al., “Cloud4IoT: a heterogeneous, distributed and autonomic cloud platform for the IoT,” *arXiv preprint arXiv:1810.01839*, 2018. [Online]. Available: https://arxiv.org/abs/1810.01839
+* [1] Euristiq, “4 Types of IoT Networks: Overview & Use Cases,” 2023. [Online]. Available: https://euristiq.com/types-of-iot-networks  
+* [2] TutorialsPoint, “Types of IoT Networks,” 2024. [Online]. Available: https://www.tutorialspoint.com/internet_of_things/internet_of_things_types_of_iot_networks.htm  
+* [3] Wikipedia, “Low-power wide-area network (LPWAN),” 2024. [Online]. Available: https://en.wikipedia.org/wiki/Low-power_wide-area_network  
+* [4] Zipit Wireless, “What Is IoT Connectivity? 12 Types Compared,” 2024. [Online]. Available: https://www.zipitwireless.com/blog/iot-connectivity-what-it-is-and-how-to-choose-the-right-option  
+* [5] IoT Analytics, “The IoT cloud: Microsoft Azure vs. AWS vs. Google Cloud,” 2023. [Online]. Available: https://iot-analytics.com/iot-cloud  
+* [6] 31West, “IoT Platforms Comparison: AWS, Azure, Google, IBM, Cisco,” 2023. [Online]. Available: https://www.31west.net/blog/iot-platforms-comparison-aws-azure-google-ibm-cisco  
+* [8] Vidushi, “IoT-Based Early Landslide Detection System,” psiborg.in, Feb. 07, 2023. https://psiborg.in/iot-based-early-landslide-detection-and-warning-system/
 ‌
 ‌
 
