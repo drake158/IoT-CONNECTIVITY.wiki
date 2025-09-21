@@ -1,10 +1,3 @@
-# Índice
-> 1. [Introducción](https://github.com/drake158/IoT-CONNECTIVITY/wiki/Documentaci%C3%B3n#introducci%C3%B3n)
-> 2. [Entendimiento del Sistema]()
-> 2. [Investigación Preliminar](https://github.com/drake158/IoT-CONNECTIVITY/wiki/Documentaci%C3%B3n#investigaci%C3%B3n-preliminar)
-
----
-
 # Introducción
 
 Este proyecto tiene como objetivo el diseño del esquema de red necesario para la implementación de un sistema IoT de detección de deslizamientos. A continuación se documemnta la investigación preliminar de tipos de red y protocolos de red con el fin de determinar que tipo y protocolos son óptimos para la implementación del sistema IoT. Además se comprobará la funcionalidad y efectividad del sistema a través de una simulación de red en Cisco Packet Tracer.
@@ -29,35 +22,35 @@ La selección del tipo de red es fundamental para garantizar la eficiencia del s
 
 Existen varios tipos de redes IoT que se utilizan dependiendo del alcance, el consumo energético y las condiciones del entorno:
 
-- **LPWAN (Low-Power Wide Area Network):**  
-  Incluye tecnologías como **LoRaWAN** y **Sigfox**. Estas redes ofrecen gran cobertura con bajo consumo energético, lo que las hace ideales para sensores remotos en áreas rurales o montañosas. Sin embargo, presentan limitaciones en el ancho de banda y la frecuencia de transmisión de datos [1], [3].
+- LPWAN (Low-Power Wide Area Network):  
+  Incluye tecnologías como LoRaWAN y Sigfox. Estas redes ofrecen gran cobertura con bajo consumo energético, lo que las hace ideales para sensores remotos en áreas rurales o montañosas. Sin embargo, presentan limitaciones en el ancho de banda y la frecuencia de transmisión de datos [1], [3].
 
-- **Redes celulares para IoT:**  
+- Redes celulares para IoT:  
   NB-IoT y LTE-M son estándares 3GPP diseñados específicamente para IoT. Se apoyan en la infraestructura de operadores móviles, ofrecen buena penetración en interiores y herramientas de gestión a escala. Su desventaja son los posibles costos de suscripción y el consumo energético mayor en algunos escenarios [1].
 
-- **Redes de corto alcance (PAN/LAN):**  
-  Tecnologías como **Wi-Fi**, **Bluetooth Low Energy (BLE)**, **Zigbee** o **NFC**. Son útiles en entornos cerrados y despliegues densos, con buen ancho de banda y estabilidad. Su limitación principal es el alcance reducido y, en el caso de Wi-Fi, un consumo energético elevado [2].
+- Redes de corto alcance (PAN/LAN): 
+  Tecnologías como Wi-Fi, Bluetooth Low Energy (BLE), Zigbee o NFC. Son útiles en entornos cerrados y despliegues densos, con buen ancho de banda y estabilidad. Su limitación principal es el alcance reducido y, en el caso de Wi-Fi, un consumo energético elevado [2].
 
-- **Redes en malla (Mesh):**  
+- Redes en malla (Mesh):
   Protocolos como Zigbee o Thread permiten que los nodos actúen como repetidores, extendiendo la cobertura y mejorando la redundancia. Son útiles en áreas con obstáculos físicos, aunque aumentan la complejidad de la red y la latencia [1].
 
-- **Redes satelitales:**  
+- Redes satelitales:  
   Empleadas en lugares sin conectividad terrestre. Brindan cobertura global, pero implican costos más altos, mayor consumo energético y mayor latencia [4].
 
 ### Plataformas IoT
 
 Las plataformas IoT son entornos que permiten gestionar dispositivos, recibir datos, analizarlos y generar acciones automáticas. Algunas de las más importantes son:
 
-- **AWS IoT Core (Amazon):**  
+- AWS IoT Core (Amazon):
   Ofrece ingesta segura de datos vía MQTT y HTTPS, gestión de dispositivos y escalabilidad. Se integra con otros servicios de AWS para análisis en tiempo real y machine learning. Puede implicar costos crecientes a medida que aumenta el número de dispositivos [5].
 
-- **Microsoft Azure IoT Hub:**  
+- Microsoft Azure IoT Hub:
   Permite comunicación segura entre dispositivos y la nube, además de análisis avanzado con la suite de Azure. Soporta IoT Edge para procesamiento local. Su adopción depende de la familiaridad con el ecosistema Azure [5].
 
-- **Google Cloud IoT Core:**  
+- Google Cloud IoT Core:
   Integra dispositivos mediante MQTT/HTTP y conecta los datos con servicios como BigQuery y Dataflow. Sin embargo, Google ha reducido el soporte a este servicio, por lo que requiere verificar su disponibilidad actual [6].
 
-- **IBM Watson IoT:**  
+- IBM Watson IoT:  
   Centrado en analítica avanzada e inteligencia artificial. Está orientado a aplicaciones industriales y ofrece herramientas de visualización. Tiene menor adopción que AWS o Azure en algunos sectores [6].
 
 ---
@@ -66,16 +59,16 @@ Las plataformas IoT son entornos que permiten gestionar dispositivos, recibir da
 El sistema de monitoreo necesita protocolos que optimicen energía, fiabilidad y escalabilidad:
 
 ### Enlace y acceso
-- **LoRaWAN:** Optimiza transmisión en LPWAN, incluye mecanismos de control de acceso y *Adaptive Data Rate* [7].  
-- **NB-IoT/LTE-M:** Protocolos de acceso celular con soporte estandarizado y seguridad a nivel de red [8].
+- LoRaWAN: Optimiza transmisión en LPWAN, incluye mecanismos de control de acceso y Adaptive Data Rate [7].  
+- NB-IoT/LTE-M: Protocolos de acceso celular con soporte estandarizado y seguridad a nivel de red [8].
 
 ### Red y transporte
-- **TCP/IP:** Asegura transporte confiable, utilizado en el backhaul celular o satelital [11].
-- **UDP/DTLS:** Alternativa ligera para dispositivos restringidos, usada en protocolos como CoAP [9].
+- TCP/IP: Asegura transporte confiable, utilizado en el backhaul celular o satelital [11].
+- UDP/DTLS: Alternativa ligera para dispositivos restringidos, usada en protocolos como CoAP [9].
 
 ### Aplicación
-- **MQTT:** Protocolo *publish/subscribe* eficiente para entornos con bajo ancho de banda. Ofrece QoS y soporte nativo en plataformas líderes [10].  
-- **CoAP:** Basado en REST sobre UDP, diseñado para dispositivos con limitaciones energéticas y de memoria. Útil para comunicación sencilla tipo *request/response* [11].  
+- MQTT: Protocolo publish/subscribe eficiente para entornos con bajo ancho de banda. Ofrece QoS y soporte nativo en plataformas líderes [10].  
+- CoAP: Basado en REST sobre UDP, diseñado para dispositivos con limitaciones energéticas y de memoria. Útil para comunicación sencilla tipo request/response [11].  
 
 ---
 
