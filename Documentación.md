@@ -120,15 +120,25 @@ El diseño equilibra alcance, bajo consumo energético, confiabilidad y compatib
 
 ## Referencias
 [1] Euristiq, “4 Types of IoT Networks: Overview & Use Cases,” 2023. [Online]. Available: https://euristiq.com/types-of-iot-networks  
+
 [2] TutorialsPoint, “Types of IoT Networks,” 2024. [Online]. Available: https://www.tutorialspoint.com/internet_of_things/internet_of_things_types_of_iot_networks.htm  
+
 [3] Wikipedia, “Low-power wide-area network (LPWAN),” 2024. [Online]. Available: https://en.wikipedia.org/wiki/Low-power_wide-area_network  
+
 [4] Zipit Wireless, “What Is IoT Connectivity? 12 Types Compared,” 2024. [Online]. Available: https://www.zipitwireless.com/blog/iot-connectivity-what-it-is-and-how-to-choose-the-right-option  
+
 [5] IoT Analytics, “The IoT cloud: Microsoft Azure vs. AWS vs. Google Cloud,” 2023. [Online]. Available: https://iot-analytics.com/iot-cloud  
+
 [6] 31West, “IoT Platforms Comparison: AWS, Azure, Google, IBM, Cisco,” 2023. [Online]. Available: https://www.31west.net/blog/iot-platforms-comparison-aws-azure-google-ibm-cisco  
+
 [7] LoRa Alliance, “LoRaWAN® 1.0.4 Specification,” 2020. [Online]. Available: https://lora-alliance.org  
-[8] M. Bosson, “NB-IoT vs LTE-M: A comparison of the two IoT technologies,” onomondo.com, May 10, 2023. https://onomondo.com/blog/nb-iot-vs-lte-m-a-comparison-of-the-two-iot-technology-standards/
+
+[8] M. Bosson, “NB-IoT vs LTE-M: A comparison of the two IoT technologies,” onomondo.com, May 10, 2023. https://onomondo.com/blog/nb-iot-vs-lte-m-a-comparison-of-the-two-iot-technology-standards
+
 [9] Mukhadin Beschokov, “¿Qué es el protocolo CoAP? Significado y arquitectura,” Wallarm, Feb. 04, 2025. https://lab.wallarm.com/what/que-es-el-protocolo-coap-significado-y-arquitectura/?lang=es/
+
 [10] “¿Qué es MQTT? Definición y detalles,” www.paessler.com. https://www.paessler.com/es/it-explained/mqtt/
+
 [11] Cloudflare, “What Is TCP/IP? | Cloudflare,” Cloudflare. Available: https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/
 ‌
 ‌
