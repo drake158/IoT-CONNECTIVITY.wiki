@@ -114,13 +114,15 @@ El protocolo de aplicación seleccionado es MQTT, por varias razones:
 
 3. Broker MQTT: 
    - Centraliza los mensajes de todos los sensores.  
-   - Usa *topics* jerárquicos para organizar la información, por ejemplo:  
-     - `deslizamientos/ladera1/humedad`  
-     - `deslizamientos/ladera1/inclinacion`  
-   - Envía los datos a todos los clientes suscritos a esos *topics*.  
+   - Usa topics jerárquicos para organizar la información, por ejemplo:  
+     - `deslizamientos/punto1/humedad`  
+     - `deslizamientos/punto1/inclinacion`  
+     - `deslizamientos/punto2/humedad`  
+     - `deslizamientos/punto2/inclinacion` 
+   - Envía los datos a todos los clientes suscritos a esos topics.  
 
 4. Clientes MQTT:
-   - Plataformas IoT, aplicaciones móviles o dashboards locales se suscriben a los *topics*.  
+   - Plataformas IoT, aplicaciones móviles o dashboards locales se suscriben a los topics.  
    - Procesan la información, generan alertas y permiten la visualización en tiempo real.  
 
 El diseño equilibra alcance, bajo consumo energético, confiabilidad y compatibilidad con plataformas comerciales, condiciones claves para la operación de el sistema propuesto.
