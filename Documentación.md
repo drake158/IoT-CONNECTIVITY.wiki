@@ -6,13 +6,13 @@ Este proyecto tiene como objetivo el diseño del esquema de red necesario para l
 
 ---
 
-# Entendimiento del Diseño
+# Entendimiento del diseño
 
 La detección temprana de deslizamientos requiere recopilar datos de variables como lluvia, humedad del suelo, presión de poros y desplazamiento del terreno. Estos datos son generados por sensores en campo que, gracias a la conectividad IoT, pueden transmitirse en tiempo real a centros de monitoreo para análisis y alertas. La aplicación de redes IoT permite superar barreras geográficas y garantizar vigilancia continua incluso en áreas de difícil acceso [1].
 
 ---
 
-# Investigación Preliminar
+# Investigación preliminar
 
 A continuación se presenta la investigación llevada a cabo previo al diseño de red de este sistema IoT.
 
@@ -74,9 +74,9 @@ El sistema de monitoreo necesita protocolos que optimicen energía, fiabilidad y
 
 ---
 
-# Diseño de red IoT para detección de deslizamientos
+# Diseño de la red
 
-## Restricciones de Diseño
+## Restricciones de diseño
 El diseño de red para el sistema planteado debe priorizar confiabilidad en la transmisión de datos, eficiencia energética y alcance en zonas rurales o montañosas. Las decisiones de conectividad se justifican considerando limitaciones de entorno y requisitos de operación continua.
 
 ## Tipo de red
@@ -102,12 +102,26 @@ El protocolo de aplicación seleccionado es MQTT, por varias razones:
 4. Seguridad integrada: Puede operar sobre TLS y soporta autenticación mediante certificados, lo que asegura protección contra accesos no autorizados [10].  
 5. Compatibilidad con plataformas IoT: Servicios como AWS IoT Core y Azure IoT Hub integran MQTT de manera nativa, facilitando la gestión y el escalado [5], [6].
 
----
+### Flujo de implementación del prótocolo MQTT
+1. Sensores:  
+   - Recogen variables críticas (humedad, inclinación, lluvia, presión de poros).  
+   - Envían los datos al gateway mediante tecnologías de red de bajo consumo y largo alcance.  
 
-## Justificación del diseño
-- LoRaWAN + NB-IoT/LTE-M: Garantizan cobertura amplia y eficiente, adecuadas para topografías montañosas y áreas con baja densidad de infraestructura.  
-- TCP/IP: Aporta fiabilidad en la transmisión de datos sensibles como alertas tempranas.  
-- MQTT: Optimiza la comunicación en tiempo real y asegura que los mensajes críticos lleguen incluso en redes limitadas.  
+2. Gateway:
+   - Reúne los datos de múltiples sensores.  
+   - Se conecta a Internet mediante redes celulares IoT.  
+   - Publica la información en un **broker MQTT** en la nube.  
+
+3. Broker MQTT: 
+   - Centraliza los mensajes de todos los sensores.  
+   - Usa *topics* jerárquicos para organizar la información, por ejemplo:  
+     - `deslizamientos/ladera1/humedad`  
+     - `deslizamientos/ladera1/inclinacion`  
+   - Envía los datos a todos los clientes suscritos a esos *topics*.  
+
+4. Clientes MQTT:
+   - Plataformas IoT, aplicaciones móviles o dashboards locales se suscriben a los *topics*.  
+   - Procesan la información, generan alertas y permiten la visualización en tiempo real.  
 
 El diseño equilibra alcance, bajo consumo energético, confiabilidad y compatibilidad con plataformas comerciales, condiciones claves para la operación de el sistema propuesto.
 
