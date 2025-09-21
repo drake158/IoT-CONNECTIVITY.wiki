@@ -1,1 +1,1 @@
-Welcome to the IoT-CONNECTIVITY wiki!
+Welcome to the IoT-CONNECTIVITY wiki![text](url)
