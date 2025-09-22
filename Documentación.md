@@ -8,7 +8,7 @@ Este proyecto tiene como objetivo el diseño del esquema de red necesario para l
 
 # Entendimiento del diseño
 
-La detección temprana de deslizamientos requiere recopilar datos de variables como lluvia, humedad del suelo, presión de poros y desplazamiento del terreno. Estos datos son generados por sensores en campo que, gracias a la conectividad IoT, pueden transmitirse en tiempo real a centros de monitoreo para análisis y alertas. La aplicación de redes IoT permite superar barreras geográficas y garantizar vigilancia continua incluso en áreas de difícil acceso [1].
+La detección temprana de deslizamientos requiere recopilar datos de variables como lluvia, humedad del suelo y desplazamiento del terreno. Estos datos son generados por sensores en campo que, gracias a la conectividad IoT, pueden transmitirse en tiempo real a centros de monitoreo para análisis y alertas. La aplicación de redes IoT permite superar barreras geográficas y garantizar vigilancia continua incluso en áreas de difícil acceso [1].
 
 ---
 
