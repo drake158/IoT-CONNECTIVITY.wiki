@@ -135,7 +135,7 @@ Por medio de la aplicación Cisco Packet Tracer se verificaó la funcionalidad d
 ## Código publisher
 El único código que debió ser editado fue el del publisher, debido a que toma medidas y debe publicarlas manualmente.
 
-´´´
+```
 # Importa librerías necesarias
 from cli import *          # Para manejar comandos por consola
 from gui import *          # Para manejar la interfaz gráfica
@@ -324,7 +324,7 @@ def main():
 # Ejecutar main si el archivo es principal
 if __name__ == "__main__":
     main()
-´´´
+```
 
 ## Imágenes de verificación
 
