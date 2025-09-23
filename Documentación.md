@@ -132,6 +132,17 @@ El diseño equilibra alcance, bajo consumo energético, confiabilidad y compatib
 # Validación del Diseño
 Por medio de la aplicación Cisco Packet Tracer se verificaó la funcionalidad de los aspectos principales del diseño. A pesar de esto no todo pudo ser verificado por las limitaciones que presenta el mismo CPT, sin embargo, se hizo un máximo esfuerzo en confirmar la mayor parte de las funcionalidades como el uso de redes locales y los protocolos TCP y MQTT.
 
+Mensaje publicado por el publisher MQTT
+<img width="948" height="541" alt="image" src="https://github.com/user-attachments/assets/50bb811c-9a47-4162-83b9-669520d9b1b8" />
+
+Mensaje replicado por el broker MQTT
+<img width="921" height="571" alt="image" src="https://github.com/user-attachments/assets/cbce8b42-1a43-4f1c-b579-41e4898bf6d7" />
+
+Mensaje recibido por parte del subscriber MQTT
+<img width="865" height="911" alt="image" src="https://github.com/user-attachments/assets/314812ca-2cfc-4b06-a9c8-11365c60f063" />
+
+Se demuestra el mensaje recibido solo en el topic "sensor/water", sin embargo, es posible suscribirse a todos los datos de dispositivo IoT.
+
 ## Referencias
 [1] Euristiq, “4 Types of IoT Networks: Overview & Use Cases,” 2023. [Online]. Available: https://euristiq.com/types-of-iot-networks  
 
