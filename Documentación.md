@@ -129,8 +129,204 @@ El diseño equilibra alcance, bajo consumo energético, confiabilidad y compatib
 
 ---
 
-# Validación del Diseño
+# Validación del diseño
 Por medio de la aplicación Cisco Packet Tracer se verificaó la funcionalidad de los aspectos principales del diseño. A pesar de esto no todo pudo ser verificado por las limitaciones que presenta el mismo CPT, sin embargo, se hizo un máximo esfuerzo en confirmar la mayor parte de las funcionalidades como el uso de redes locales y los protocolos TCP y MQTT.
+
+## Código publisher
+El único código que debió ser editado fue el del publisher, debido a que toma medidas y debe publicarlas manualmente.
+
+´´´
+# Importa librerías necesarias
+from cli import *          # Para manejar comandos por consola
+from gui import *          # Para manejar la interfaz gráfica
+import json                # Para trabajar con datos JSON
+import mqttclient          # Cliente MQTT (conectar, publicar, etc.)
+from time import *         # Para usar delay y tiempos
+from gpio import *         # Para leer/escribir pines GPIO
+
+# Pines de sensores y actuador
+water = 3      # Sensor de agua
+humidity = 1   # Sensor de humedad
+motion = 2     # Sensor de movimiento
+alarm = 0      # Alarma (salida)
+
+# Tópicos MQTT
+TOPIC_WATER = "sensor/water"
+TOPIC_HUMIDITY = "sensor/humidity"
+TOPIC_MOTION = "sensor/motion"
+TOPIC_ALARM = "actuador/alarm"
+
+# Eventos que vienen de la GUI
+def guiEvent(type, args):
+    data = json.loads(args)      # Convierte string a JSON
+    mqttclient.init()
+
+    if type == "state":
+        GUI.update("state", json.dumps(mqttclient.state()))
+    elif type == "connect":
+        mqttclient.connect(data["broker_address"], data["username"], data["password"])
+    elif type == "disconnect":
+        mqttclient.disconnect()
+    elif type == "subscribe":
+        mqttclient.subscribe(data["topic"])
+    elif type == "unsubscribe":
+        mqttclient.unsubscribe(data["topic"])
+    elif type == "publish":
+        mqttclient.publish(data["topic"], data["payload"], data["qos"])
+
+# Eventos que vienen del CLI (consola)
+def cliEvent(type, args):
+    if type == "invoked" and args[0] == "mqttclient":
+        # Si no hay argumentos o se pide ayuda
+        if len(args) < 2 or len(args) > 1 and args[1] in ["-?", "/?"]:
+            print_cli_usage()
+            CLI.exit()
+        else:
+            mqttclient.init()
+            # Conectar
+            if len(args) > 2 and args[1] == "connect":
+                username, password = "", ""
+                if len(args) > 3:
+                    username = args[3]
+                    if len(args) == 5:
+                        password = args[4]
+                mqttclient.connect(args[2], username, password)
+            # Desconectar
+            elif len(args) == 2 and args[1] == "disconnect":
+                mqttclient.disconnect()
+            # Suscribirse
+            elif len(args) == 3 and args[1] == "subscribe":
+                mqttclient.subscribe(args[2])
+            # Desuscribirse
+            elif len(args) == 3 and args[1] == "unsubscribe":
+                mqttclient.unsubscribe(args[2])
+            # Publicar
+            elif len(args) == 5 and args[1] == "publish":
+                mqttclient.publish(args[2], args[3], args[4])
+            # Mostrar mensajes/eventos
+            elif len(args) == 2 and args[1] == "display-last-message":
+                messages = mqttclient.state()["messages"]
+                if len(messages) > 0:
+                    print messages[-1]
+                print ""
+                CLI.exit()
+            elif len(args) == 2 and args[1] == "display-all-messages":
+                for m in mqttclient.state()["messages"]:
+                    print m
+                print ""
+                CLI.exit()
+            elif len(args) == 2 and args[1] == "display-last-event":
+                events = mqttclient.state()["events"]
+                if len(events) > 0:
+                    print events[-1]
+                print ""
+                CLI.exit()
+            elif len(args) == 2 and args[1] == "display-all-events":
+                for e in mqttclient.state()["events"]:
+                    print e
+                print ""
+                CLI.exit()
+            else:
+                print_cli_usage()
+                CLI.exit()
+    elif type == "interrupted":
+        CLI.exit()
+
+# Texto de ayuda para CLI
+def print_cli_usage():
+    print "MQTT Client"
+    print ""
+    print "Usage:"
+    print "mqttclient connect <broker> [username] [password]"
+    print "mqttclient disconnect"
+    print "mqttclient subscribe <topic>"
+    print "mqttclient unsubscribe <topic>"
+    print "mqttclient publish <topic> <payload> <qos>"
+    print "mqttclient display-last-message"
+    print "mqttclient display-all-messages"
+    print "mqttclient display-last-event"
+    print "mqttclient display-all-events"
+    print ""
+
+# Callbacks de MQTT
+def on_connect(status, msg, packet):
+    print status + ": " + msg if status in ["Success", "Error"] else msg
+    CLI.exit()
+
+def on_disconnect(status, msg, packet):
+    print status + ": " + msg if status in ["Success", "Error"] else msg
+    CLI.exit()
+
+def on_subscribe(status, msg, packet):
+    print status + ": " + msg if status in ["Success", "Error"] else msg
+    CLI.exit()
+
+def on_unsubscribe(status, msg, packet):
+    print status + ": " + msg if status in ["Success", "Error"] else msg
+    CLI.exit()
+
+def on_publish(status, msg, packet):
+    print status + ": " + msg if status in ["Success", "Error"] else msg
+    CLI.exit()
+
+def on_message_received(status, msg, packet):
+    print status + ": " + msg if status in ["Success", "Error"] else msg
+    CLI.exit()
+
+# Actualizar datos en GUI
+def on_gui_update(msg, data):
+    GUI.update(msg, json.dumps(data))
+
+# Programa principal
+def main():
+    # Configuración inicial
+    GUI.setup()
+    CLI.setup()
+    mqttclient.init()
+
+    # Asignar callbacks MQTT
+    mqttclient.onConnect(on_connect)
+    mqttclient.onDisconnect(on_disconnect)
+    mqttclient.onSubscribe(on_subscribe)
+    mqttclient.onUnsubscribe(on_unsubscribe)
+    mqttclient.onPublish(on_publish)
+    mqttclient.onMessageReceived(on_message_received)
+    mqttclient.onGUIUpdate(on_gui_update)
+
+    # Datos de conexión
+    broker_ip = "192.168.20.2"
+    mqttclient.connect(broker_ip, "", "")
+
+    # Configurar pines
+    pinMode(water, IN)
+    pinMode(humidity, IN)
+    pinMode(motion, IN)
+    pinMode(alarm, OUT)
+
+    # Bucle infinito
+    while True:
+        agua = digitalRead(water)
+        humedad = digitalRead(humidity)
+        mov = digitalRead(motion)
+
+        # Imprimir lecturas
+        print("agua:", agua)
+        print("humedad:", humedad)
+        print("Movimiento:", mov)
+
+        # Publicar en MQTT (ahora con textos fijos)
+        mqttclient.publish(TOPIC_WATER, "DATO_AGUA", "0")
+        mqttclient.publish(TOPIC_HUMIDITY, "DATO_HUMEDAD", "0")
+        mqttclient.publish(TOPIC_MOTION, "DATO_MOVMIENTO", "0")
+
+        delay(5000)  # Esperar 5 segundos
+
+# Ejecutar main si el archivo es principal
+if __name__ == "__main__":
+    main()
+´´´
+
+## Imágenes de verificación
 
 Mensaje publicado por el publisher MQTT
 <img width="948" height="541" alt="image" src="https://github.com/user-attachments/assets/50bb811c-9a47-4162-83b9-669520d9b1b8" />
