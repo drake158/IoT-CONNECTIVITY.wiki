@@ -1,4 +1,4 @@
-##### Autores: Santiago Torres  y Juan Diego Rojas
+> Autores: Santiago Torres  y Juan Diego Rojas
 
 # Introducción
 
