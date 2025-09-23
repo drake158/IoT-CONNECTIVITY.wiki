@@ -337,7 +337,7 @@ Mensaje replicado por el broker MQTT
 Mensaje recibido por parte del subscriber MQTT
 <img width="865" height="911" alt="image" src="https://github.com/user-attachments/assets/314812ca-2cfc-4b06-a9c8-11365c60f063" />
 
-Se demuestra el mensaje recibido solo en el topic "sensor/water", sin embargo, es posible suscribirse a todos los datos de dispositivo IoT.
+Se demuestra el mensaje recibido solo en el topic "sensor/water", puesto que solo se inscribio a este, sin embargo, es posible suscribirse a todos los datos de dispositivo IoT.
 
 ## Referencias
 [1] Euristiq, “4 Types of IoT Networks: Overview & Use Cases,” 2023. [Online]. Available: https://euristiq.com/types-of-iot-networks  
